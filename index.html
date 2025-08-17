@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>u-lens · Профиль персонажа</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOPBAR с местом под PNG-лого -->
+  <div class="topbar">
+    <div class="topbar-inner container">
+      <div class="logo-slot">
+        <img src="logo.png" alt="u-lens logo" />
+      </div>
+      <div class="badge">beta</div>
+    </div>
+  </div>
+
+  <div class="container" id="page" data-registered="2025-08-01">
+    <!-- Шапка профиля -->
+    <section class="hero">
+      <div class="cover"><img alt="Обложка" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" /></div>
+
+      <div class="profile-card sticky" id="profileCard">
+        <div class="avatar-wrap">
+          <div class="avatar"><img alt="Аватар" src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=300&auto=format&fit=crop" /></div>
+        </div>
+        <div class="pc-body">
+          <h1 class="pc-name">Райан Мун</h1>
+          <div class="pc-handle">@ttaeng3</div>
+          <div class="pc-desc">Здесь будет краткое описание/слоган. Ниже — блок «Информация», друзья и лента u-lens.</div>
+          <div class="pc-actions">
+            <a class="btn primary" href="#channel">Channel</a>
+            <a class="btn" href="https://t.me/username" target="_blank" rel="noopener" title="Написать в Telegram">✈ Сообщение</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Две колонки на десктопе -->
+    <section class="layout">
+      <div>
+        <article class="section" id="infoSection">
+          <header class="section-hd">
+            <div class="section-title">Информация</div>
+            <button id="toggleInfo" class="btn" style="padding:6px 10px">▼</button>
+          </header>
+          <div class="about" id="infoBody">
+            <dl>
+              <dt>Имя</dt><dd>Райан Мун</dd>
+              <dt>Возраст</dt><dd>22</dd>
+              <dt>Образование</dt><dd>Школа кинематографии (документальное кино)</dd>
+              <dt>Место работы</dt><dd>Студент / автор блога «Moonlit Reels»</dd>
+              <dt>Родной город</dt><dd>Норт-Докс, Хейзпорт</dd>
+            </dl>
+
+            <div style="height:10px"></div>
+
+            <div>
+              <strong>Био</strong>
+              <p class="pc-desc" style="margin:6px 0 0">Киноман-документалист: в блоге язвителен, в дневнике честен. Ищет красоту в упадке порта.</p>
+            </div>
+
+            <div class="about" style="padding:10px 0 0">
+              <strong>Внешность</strong>
+              <p style="margin:6px 0 0">Карие глаза с золотистыми бликами, чёрные волнистые волосы; худощавый силуэт. Красный шарф — акцент.</p>
+            </div>
+
+            <div class="about" style="padding:10px 0 0">
+              <strong>Особенности</strong>
+              <div class="chips" style="margin-top:6px">
+                <span class="chip">Самокрутки с гвоздичным табаком</span>
+                <span class="chip">Плёночный Leica</span>
+                <span class="chip">Тату «光»</span>
+              </div>
+            </div>
+
+            <div class="meta">
+              <span>Сцены: <b>18</b></span>
+              <span>Союзы: <b>5</b></span>
+              <span>Дней в игре: <b id="daysInGame">0</b></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="section">
+          <header class="section-hd"><div class="section-title">Friends</div></header>
+          <div class="friends">
+            <div class="friends-row">
+              <img class="friend" alt="f1" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop" />
+              <img class="friend" alt="f2" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop" />
+              <img class="friend" alt="f3" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" />
+              <img class="friend" alt="f4" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" />
+              <img class="friend" alt="f5" src="https://images.unsplash.com/photo-1546525848-3ce03ca516f6?q=80&w=200&auto=format&fit=crop" />
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div>
+        <article class="section">
+          <header class="section-hd"><div class="section-title">Posts</div></header>
+          <div class="feed" id="feed">
+            <div class="post" data-has-media="true">
+              <div class="post-ava"><img alt="ava" src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=200&auto=format&fit=crop" /></div>
+              <div>
+                <div class="post-head"><span class="post-name">Райан Мун</span><span class="post-handle">@ttaeng3</span><span class="post-time">· 2ч</span></div>
+                <div class="post-text">Поймал туман у доков — как будто город сам шепчет сцены. Сегодня будет монтаж до рассвета.</div>
+                <div class="post-media"><img alt="media" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=1400&auto=format&fit=crop" /></div>
+                <div class="post-actions"><span class="rt">↻ 12</span><span class="like" data-count="58">♥ 58</span><span>💬 9</span></div>
+              </div>
+            </div>
+
+            <div class="post" data-has-media="false">
+              <div class="post-ava"><img alt="ava" src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=200&auto=format&fit=crop" /></div>
+              <div>
+                <div class="post-head"><span class="post-name">Райан Мун</span><span class="post-handle">@ttaeng3</span><span class="post-time">· вчера</span></div>
+                <div class="post-text">Дисциплина громче вдохновения. Плёнка — лучший судья.</div>
+                <div class="post-actions"><span class="rt">↻ 5</span><span class="like" data-count="20">♥ 20</span><span>💬 3</span></div>
+              </div>
+            </div>
+
+            <div class="post" data-has-media="true">
+              <div class="post-ava"><img alt="ava" src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=200&auto=format&fit=crop" /></div>
+              <div>
+                <div class="post-head"><span class="post-name">Райан Мун</span><span class="post-handle">@ttaeng3</span><span class="post-time">· 3 дн.</span></div>
+                <div class="post-text">«Тени порта»: финальные дубли. Красный шарф — маркер дыхания.</div>
+                <div class="post-media"><img alt="media" src="https://images.unsplash.com/photo-1497210561365-1ecb8d3f7f41?q=80&w=1400&auto=format&fit=crop" /></div>
+                <div class="post-actions"><span class="rt">↻ 7</span><span class="like" data-count="33">♥ 33</span><span>💬 4</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* ===== Палитра (меняй здесь) ===== */
+:root{
+  --bg: #f5fbf7;            /* фон страницы (светлый) */
+  --surface: #ffffff;       /* фон карточек */
+  --surface-soft: #eef7f1;  /* мягкая подложка/бейджи */
+  --text: #0f1a14;          /* основной текст */
+  --muted: #6c7a70;         /* приглушённый текст */
+  --line: rgba(0,0,0,.08);  /* линии/границы */
+  --accent: #9fd6b1;        /* фисташковый акцент */
+  --accent-strong:#7cc89a;  /* акцент при наведении */
+  --link:#2f7a5b;           /* ссылки/иконки */
+  --like:#e2557e;           /* лайк */
+  --rt:#2f7a5b;             /* репост */
+  --shadow: 0 12px 30px rgba(20,50,35,.12); /* тень карточек */
+  --brand-a:#c9efd9;        /* градиент шапки слева */
+  --brand-b:#9fd6b1;        /* градиент шапки справа */
+}
+
+/* Принудительно светлая тема на ПК */
+@media (prefers-color-scheme: dark){ :root{ color-scheme: light; } }
+
+/* База */
+*{ box-sizing:border-box }
+body{ margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; background: var(--bg); color: var(--text); }
+a{ color: var(--link); text-decoration: none }
+a:hover{ text-decoration: underline }
+.container{ max-width: 1100px; margin: 0 auto; padding: 0 16px }
+
+/* ВЕРХНЯЯ ПАНЕЛЬ: место под PNG-лого */
+.topbar{ position: sticky; top:0; z-index:20; border-bottom:1px solid var(--line);
+         background: linear-gradient(90deg, var(--brand-a), var(--brand-b)); backdrop-filter: saturate(1.2) blur(6px) }
+.topbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px }
+.logo-slot{ display:flex; align-items:center; gap:10px }
+.logo-slot img{ height:28px; width:auto; display:block } /* ← сюда подставь свой PNG */
+.badge{ opacity:.65; font-weight:700 }
+
+/* Шапка профиля */
+.hero{ position:relative }
+.cover{ height: 220px; border-radius: 0 0 24px 24px; overflow:hidden; box-shadow: var(--shadow) }
+.cover img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.05) }
+
+/* Карточка профиля */
+.profile-card{ background: var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow: var(--shadow);
+               padding:18px; width:min(680px,94%); margin:-56px auto 16px; position:relative }
+.avatar-wrap{ position:absolute; left:50%; top:-52px; transform:translateX(-50%); width:104px; height:104px; border-radius:999px; background:#fff; box-shadow: var(--shadow); display:grid; place-items:center; border:3px solid #e8f6ee }
+.avatar-wrap::after{ content:""; position:absolute; inset:-4px; border-radius:999px; border:3px solid var(--accent) }
+.avatar{ width:92px; height:92px; border-radius:999px; overflow:hidden; border:2px solid var(--surface) }
+.avatar img{ width:100%; height:100%; object-fit:cover }
+.pc-body{ padding-top:56px; text-align:center }
+.pc-name{ margin:6px 0 2px; font-size:22px; font-weight:800 }
+.pc-handle{ color: var(--muted); font-size:14px }
+.pc-desc{ margin:8px auto 14px; color: var(--muted); max-width:46ch }
+.pc-actions{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap }
+.btn{ border:1px solid var(--line); background: var(--surface-soft); color: var(--text); padding:10px 14px; border-radius:12px; font-weight:800; cursor:pointer; transition: transform .06s, background .15s }
+.btn:hover{ transform:translateY(-1px) }
+.btn.primary{ background: var(--accent); color:#0f1612; border-color:transparent }
+.btn.primary:active{ background: var(--accent-strong) }
+
+/* Секции: Информация / Друзья / Посты */
+.section{ background: var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow: var(--shadow); margin:16px 0; overflow:hidden }
+.section-hd{ display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--line) }
+.section-title{ font-weight:900 }
+
+.about{ padding:14px }
+.about dl{ margin:0; display:grid; grid-template-columns:130px 1fr; gap:10px 12px; font-size:14px }
+.about dt{ color: var(--muted) }
+.about dd{ margin:0 }
+.chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+.chip{ background: var(--surface-soft); color: var(--text); border:1px solid var(--line); padding:6px 10px; border-radius:999px; font-size:12px }
+.meta{ display:flex; gap:14px; color: var(--muted); font-size:13px; margin-top:8px }
+
+.friends{ padding:14px }
+.friends-row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+.friend{ width:44px; height:44px; border-radius:999px; overflow:hidden; border:2px solid var(--surface); box-shadow: var(--shadow) }
+
+.feed{ padding:0 }
+.post{ display:grid; grid-template-columns:50px 1fr; gap:12px; padding:14px; border-bottom:1px solid var(--line) }
+.post:last-child{ border-bottom:none }
+.post-ava{ width:50px; height:50px; border-radius:12px; overflow:hidden; background: var(--surface-soft); border:1px solid var(--line) }
+.post-ava img{ width:100%; height:100%; object-fit:cover }
+.post-head{ display:flex; gap:8px; align-items:baseline; font-size:14px }
+.post-name{ font-weight:800 }
+.post-handle,.post-time{ color: var(--muted) }
+.post-text{ margin:6px 0 10px; line-height:1.5 }
+.post-media{ border:1px solid var(--line); border-radius:14px; overflow:hidden; background: var(--surface-soft) }
+.post-media img{ width:100%; display:block; max-height:420px; object-fit:cover }
+.post-actions{ display:flex; gap:16px; color: var(--muted); font-size:13px }
+.like.on{ color: var(--like) }
+.rt{ color: var(--rt) }
+
+/* Десктопная раскладка (две колонки) */
+@media (min-width: 1024px){
+  .layout{ display:grid; grid-template-columns: 360px 1fr; gap:16px; align-items:start }
+  .profile-card{ width:100%; margin:16px 0 }
+  .avatar-wrap{ left:24px; transform:none; top:-40px }
+  .pc-body{ text-align:left; padding-left:120px }
+  .friends,.about{ padding:16px }
+}
+
+/* На телефоне «прилипание» отключено по умолчанию */
+@media (max-width: 900px){ .sticky{ position: static !important } }
